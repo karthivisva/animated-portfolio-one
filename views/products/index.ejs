@@ -1,0 +1,20 @@
+<% layout('layout') -%>
+<h1>Products</h1>
+<div class="grid">
+  <% products.forEach(p => { %>
+    <article>
+      <a href="/products/<%= p._id %>">
+        <img src="<%= p.imageUrl %>" alt="<%= p.name %>" width="200" />
+      </a>
+      <h2><a href="/products/<%= p._id %>"><%= p.name %></a></h2>
+      <p>$<%= p.price.toFixed(2) %></p>
+      <form method="post" action="/cart/<%= p._id %>?_csrf=<%= csrfToken %>">
+        <button type="submit">Add to Cart</button>
+      </form>
+    </article>
+  <% }) %>
+  <% if (!products.length) { %>
+    <p>No products yet.</p>
+  <% } %>
+  </div>
+

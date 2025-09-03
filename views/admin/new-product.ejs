@@ -1,0 +1,17 @@
+<% layout('layout') -%>
+<h1>New Product</h1>
+<% if (typeof errors !== 'undefined') { %>
+  <ul>
+    <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+  </ul>
+<% } %>
+<form method="post" action="/admin/products?_csrf=<%= csrfToken %>">
+  <label>Name <input type="text" name="name" required /></label>
+  <label>Description <textarea name="description" required></textarea></label>
+  <label>Price <input type="number" name="price" step="0.01" required /></label>
+  <label>Category <input type="text" name="category" required /></label>
+  <label>Image URL <input type="text" name="imageUrl" required /></label>
+  <label>Stock <input type="number" name="stock" min="0" value="0" /></label>
+  <button type="submit">Create</button>
+  </form>
+

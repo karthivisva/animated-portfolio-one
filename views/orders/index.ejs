@@ -1,0 +1,14 @@
+<% layout('layout') -%>
+<h1>My Orders</h1>
+<% if (!orders.length) { %>
+  <p>No orders yet.</p>
+<% } else { %>
+  <ul>
+    <% orders.forEach(o => { %>
+      <li>
+        <a href="/orders/<%= o._id %>">Order <%= o._id %></a> - <%= o.status %> - $<%= o.total.toFixed(2) %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+

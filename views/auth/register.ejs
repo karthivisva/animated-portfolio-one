@@ -1,0 +1,14 @@
+<% layout('layout') -%>
+<h1>Register</h1>
+<% if (typeof errors !== 'undefined') { %>
+  <ul>
+    <% errors.forEach(e => { %><li><%= e.msg %></li><% }) %>
+  </ul>
+<% } %>
+<form method="post" action="/register?_csrf=<%= csrfToken %>">
+  <label>Name <input type="text" name="name" required /></label>
+  <label>Email <input type="email" name="email" required /></label>
+  <label>Password <input type="password" name="password" required minlength="6" /></label>
+  <button type="submit">Create account</button>
+</form>
+
