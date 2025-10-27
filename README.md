@@ -1,8 +1,17 @@
-# React + Vite
+# E-commerce App (Express + MongoDB)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Quick start:
 
-Currently, two official plugins are available:
+1. Copy `.env.example` to `.env` and update values
+2. Install dependencies: `npm install`
+3. Seed data: `npm run seed`
+4. Start server: `npm run dev` then open http://localhost:3000
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Features:
+- Products listing and detail page
+- Cart with add/remove/clear
+- Checkout and order creation
+- Auth (register/login/logout) with sessions
+- Admin product CRUD
+
+Default admin: `admin@example.com` / `admin123`

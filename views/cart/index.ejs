@@ -1,0 +1,20 @@
+<% layout('layout') -%>
+<h1>Your Cart</h1>
+<% if (cart.items.length === 0) { %>
+  <p>Your cart is empty.</p>
+<% } else { %>
+  <ul>
+    <% cart.items.forEach(i => { %>
+      <li>
+        <img src="<%= i.imageUrl %>" alt="<%= i.name %>" width="60" />
+        <%= i.name %> - $<%= i.price.toFixed(2) %> x <%= i.quantity %>
+        <form method="post" action="/cart/remove/<%= i.productId %>?_csrf=<%= csrfToken %>" style="display:inline"><button>Remove</button></form>
+      </li>
+    <% }) %>
+  </ul>
+  <p>Total items: <%= cart.totalQty %></p>
+  <p>Subtotal: $<%= cart.totalPrice.toFixed(2) %></p>
+  <a href="/checkout">Proceed to checkout</a>
+  <form method="post" action="/cart/clear?_csrf=<%= csrfToken %>"><button>Clear Cart</button></form>
+<% } %>
+

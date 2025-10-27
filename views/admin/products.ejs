@@ -1,0 +1,17 @@
+<% layout('layout') -%>
+<h1>Admin Products</h1>
+<a href="/admin/products/new">New Product</a>
+<ul>
+  <% products.forEach(p => { %>
+    <li>
+      <img src="<%= p.imageUrl %>" width="60" />
+      <a href="/products/<%= p._id %>"><%= p.name %></a> - $<%= p.price.toFixed(2) %>
+      <a href="/admin/products/<%= p._id %>/edit">Edit</a>
+      <form method="post" action="/admin/products/<%= p._id %>/delete?_csrf=<%= csrfToken %>" style="display:inline"><button>Delete</button></form>
+    </li>
+  <% }) %>
+  <% if (!products.length) { %>
+    <li>No products found.</li>
+  <% } %>
+  </ul>
+

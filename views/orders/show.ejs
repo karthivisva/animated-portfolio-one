@@ -1,0 +1,15 @@
+<% layout('layout') -%>
+<h1>Order <%= order._id %></h1>
+<p>Status: <%= order.status %></p>
+<ul>
+  <% order.items.forEach(i => { %>
+    <li>
+      <img src="<%= i.imageUrl %>" width="60" />
+      <%= i.name %> - $<%= i.price.toFixed(2) %> x <%= i.quantity %>
+    </li>
+  <% }) %>
+</ul>
+<p>Subtotal: $<%= order.subtotal.toFixed(2) %></p>
+<p>Tax: $<%= order.tax.toFixed(2) %></p>
+<p><strong>Total: $<%= order.total.toFixed(2) %></strong></p>
+
